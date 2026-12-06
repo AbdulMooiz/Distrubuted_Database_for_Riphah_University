@@ -1,0 +1,38 @@
+
+name: Riphah-ADBMS_Project-baseline
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: riphah-week14-mongodb
+
+    # Start MongoDB
+    command:
+      - mongod
+      - --bind_ip_all
+      - --port
+      - "27017"
+
+    # Connect host port 27018 to container port 27017
+    ports:
+      - "27018:27017"
+
+    # Store database data permanently
+    volumes:
+      - mongodb_data:/data/db
+
+    # Check if MongoDB is running
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - "db.adminCommand('ping').ok"
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+# Database storage
+volumes:
+  mongodb_data:
