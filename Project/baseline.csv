@@ -1,0 +1,5 @@
+clients,duration_seconds,operations,throughput_ops_per_sec,average_latency_ms,p95_latency_ms,errors
+1,60,53899,898.32,1.111,1.678,0
+4,60,133307,2221.78,1.797,2.491,0
+8,60,128240,2137.33,3.738,6.713,0
+16,60,120614,2010.23,7.949,16.116,0
